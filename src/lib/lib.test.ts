@@ -88,6 +88,20 @@ describe('extract', () => {
   })
 })
 
+describe('explain sender extraction', () => {
+  it.each([
+    'Mr. Shinde', 'Mrs. Shinde', 'Ms. Shinde', 'Dr. Shinde', 'Adv. Shinde',
+    'Shri. Shinde', 'Smt. Shinde', 'M/s. Shinde Associates', 'Shinde Pvt. Ltd.',
+    'श्री. शिंदे', 'श्रीमती. शिंदे', 'सुश्री. शिंदे', 'अॅड. शिंदे',
+  ])('keeps abbreviation periods in sender name: %s', (name) => {
+    expect(explainDocument(`From: ${name}`, 'en', TODAY).sender).toBe(name.replace(/[.!?।]+$/, ''))
+  })
+  it('keeps a full stop in a courtesy abbreviation before the name', () => {
+    expect(explainDocument('From: Patil & Associates on behalf of Mr. Shinde', 'en', TODAY).sender)
+      .toBe('Patil & Associates on behalf of Mr. Shinde')
+  })
+})
+
 describe('explain', () => {
   it('explains the sample recovery notice with a 15-day deadline', () => {
     const notice = SAMPLE_DOCS[0]

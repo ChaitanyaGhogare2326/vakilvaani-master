@@ -31,9 +31,9 @@ const KIND: Array<[DocExplanation['kind'], RegExp]> = [
 ]
 
 const SENDER_RE = [
-  /(?:^|\n)\s*(?:from|issued by|on behalf of)\s*:?\s*([^\n,.]{3,60})/i,
-  /(?:यांच्यातर्फे|यांच्याकडून|प्रेषक)\s*:?\s*([^\n,.]{3,60})/,
-  /(?:की ओर से|द्वारा|प्रेषक)\s*:?\s*([^\n,.]{3,60})/,
+  /(?:^|\n)\s*(?:from|issued by|on behalf of)\s*:?\s*([^\n,]{3,60})/i,
+  /(?:यांच्यातर्फे|यांच्याकडून|प्रेषक)\s*:?\s*([^\n,]{3,60})/,
+  /(?:की ओर से|द्वारा|प्रेषक)\s*:?\s*([^\n,]{3,60})/,
 ]
 
 const WITHIN_DAYS = /within\s+(\d{1,3})\s*days|(\d{1,3})\s*(?:दिवसांच्या आत|दिवसांत|दिवसात|दिनों के भीतर|दिन के अंदर|दिनों में)/
@@ -192,7 +192,7 @@ export function explainDocument(text: string, lang: Lang, today: Date = new Date
   for (const re of SENDER_RE) {
     const m = text.match(re)
     if (m && m[1]) {
-      sender = m[1].trim()
+      sender = m[1].trim().replace(/[.!?।]+$/, '')
       break
     }
   }
