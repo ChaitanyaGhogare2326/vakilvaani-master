@@ -100,3 +100,9 @@ This file tracks the requirements in the supplied Complete Project and Design Do
 - Approving a client update creates an app record/draft; it does not deliver a message to a real client.
 - OCR runs in the browser; automatic page framing and image preprocessing are not included. Photo pages can be added sequentially up to 10; PDF support is limited to 10 pages and 20 MB.
 - Device reminders cannot guarantee delivery while the app is closed.
+## Evaluation results
+
+Synthetic, author-written, not advocate-validated development data.
+Advice intent (24 examples per group): precision/recall 100% for en, hi, mr, hi-rom, and mr-rom.
+Notice set (30 cases): kind, sender, amount, and deadline outcome accuracy 100% each.
+Confident-wrong deadlines: 0; ask-advocate/no-computed-date rate: 70%.
