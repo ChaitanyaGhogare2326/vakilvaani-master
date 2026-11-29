@@ -5,26 +5,25 @@ export type WisprStatus = 'idle' | 'recording' | 'sending' | 'transcribed'
 const MAX_RECORDING_MS = 60_000
 const MAX_WAV_BYTES = 2_900_000
 
-/** Convert channel samples to mono 16 kHz 16-bit PCM WAV. */
-export function encodeMonoWav16k(channels: Float32Array[], inputRate: number): ArrayBuffer {
-  const sourceLength = Math.max(0, ...channels.map((channel) => channel.length))
-  const mono = new Float32Array(sourceLength)
-  for (const channel of channels) for (let i = 0; i < channel.length; i++) mono[i] += channel[i] / channels.length
-  const ratio = inputRate / 16000
-  const outputLength = Math.max(1, Math.floor(sourceLength / ratio))
-  const buffer = new ArrayBuffer(44 + outputLength * 2)
+/** Render decoded audio as mono 16 kHz, then encode 16-bit PCM WAV. */
+export async function encodeMonoWav16k(decoded: AudioBuffer): Promise<ArrayBuffer> {
+  const outputLength = Math.ceil(decoded.duration * 16000)
+  const context = new OfflineAudioContext(1, outputLength, 16000)
+  const source = context.createBufferSource()
+  source.buffer = decoded
+  source.connect(context.destination)
+  source.start(0)
+  const rendered = await context.startRendering()
+  const mono = rendered.getChannelData(0)
+  const buffer = new ArrayBuffer(44 + mono.length * 2)
   const view = new DataView(buffer)
   const writeText = (offset: number, value: string) => { for (let i = 0; i < value.length; i++) view.setUint8(offset + i, value.charCodeAt(i)) }
-  writeText(0, 'RIFF'); view.setUint32(4, 36 + outputLength * 2, true); writeText(8, 'WAVE'); writeText(12, 'fmt ')
+  writeText(0, 'RIFF'); view.setUint32(4, 36 + mono.length * 2, true); writeText(8, 'WAVE'); writeText(12, 'fmt ')
   view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true)
   view.setUint32(24, 16000, true); view.setUint32(28, 32000, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true)
-  writeText(36, 'data'); view.setUint32(40, outputLength * 2, true)
-  for (let i = 0; i < outputLength; i++) {
-    const position = i * ratio
-    const left = Math.floor(position)
-    const fraction = position - left
-    const sample = (mono[left] ?? 0) * (1 - fraction) + (mono[Math.min(left + 1, sourceLength - 1)] ?? 0) * fraction
-    const clamped = Math.max(-1, Math.min(1, sample))
+  writeText(36, 'data'); view.setUint32(40, mono.length * 2, true)
+  for (let i = 0; i < mono.length; i++) {
+    const clamped = Math.max(-1, Math.min(1, mono[i] ?? 0))
     view.setInt16(44 + i * 2, clamped < 0 ? clamped * 32768 : clamped * 32767, true)
   }
   return buffer
@@ -73,8 +72,7 @@ export function useWisprInput(lang: Lang) {
       const AudioContextConstructor = window.AudioContext
       const context = new AudioContextConstructor()
       const decoded = await context.decodeAudioData(await blob.arrayBuffer())
-      const channels = Array.from({ length: decoded.numberOfChannels }, (_, index) => decoded.getChannelData(index))
-      const wav = encodeMonoWav16k(channels, decoded.sampleRate)
+      const wav = await encodeMonoWav16k(decoded)
       await context.close()
       if (wav.byteLength > MAX_WAV_BYTES) throw new Error('Recording is too large. Please try a shorter clip.')
       let binary = ''

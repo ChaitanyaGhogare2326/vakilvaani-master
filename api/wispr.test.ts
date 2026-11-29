@@ -4,6 +4,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
   vi.unstubAllGlobals()
   vi.resetModules()
+  vi.restoreAllMocks()
 })
 
 function responseCapture() {
@@ -73,6 +74,33 @@ describe('Wispr transcription proxy', () => {
       expect([400, 413]).toContain(response.result.code)
     }
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it('returns 400 for malformed base64 without calling upstream', async () => {
+    vi.stubEnv('WISPR_API_KEY', 'server-secret')
+    const fetch = vi.fn()
+    vi.stubGlobal('fetch', fetch)
+    const { default: handler } = await import('./wispr')
+    const response = responseCapture()
+    await handler({ method: 'POST', body: { audio: 'A' } }, response.response)
+    expect(response.result).toEqual({ code: 400, body: { error: 'A base64 WAV recording is required.' } })
+    expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [401, 503, 'Wispr key rejected'],
+    [413, 413, 'Recording is too large for Wispr.'],
+    [500, 502, 'Wispr transcription failed.'],
+  ])('maps upstream status %i safely', async (upstreamStatus, expectedStatus, expectedError) => {
+    vi.stubEnv('WISPR_API_KEY', 'server-secret')
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('sensitive response body', { status: upstreamStatus })))
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { default: handler } = await import('./wispr')
+    const response = responseCapture()
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': `198.51.100.${upstreamStatus}` }, body: { audio: wav(), language: ['en'] } }, response.response)
+    expect(response.result).toEqual({ code: expectedStatus, body: { error: expectedError } })
+    expect(log).toHaveBeenCalledOnce()
+    expect(log).toHaveBeenCalledWith(upstreamStatus)
   })
 
   it('rate limits repeated requests from the same IP', async () => {

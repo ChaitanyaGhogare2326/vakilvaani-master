@@ -63,8 +63,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({ error: 'Invalid request body.' })
   }
   if (typeof body.audio !== 'string' || !/^[A-Za-z0-9+/]+={0,2}$/.test(body.audio)) return res.status(400).json({ error: 'A base64 WAV recording is required.' })
-  const decoded = atob(body.audio)
-  const audio = Uint8Array.from(decoded, (character) => character.charCodeAt(0))
+  let audio: Uint8Array
+  try {
+    const decoded = atob(body.audio)
+    audio = Uint8Array.from(decoded, (character) => character.charCodeAt(0))
+  } catch {
+    return res.status(400).json({ error: 'A base64 WAV recording is required.' })
+  }
   if (audio.byteLength > MAX_AUDIO_BYTES) return res.status(413).json({ error: 'Recording is too large. Record a shorter clip.' })
   if (!validWav(audio)) return res.status(400).json({ error: 'Recording must be mono 16 kHz, 16-bit PCM WAV.' })
   const language = body.language
@@ -81,7 +86,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       signal: controller.signal,
       body: JSON.stringify({ audio: body.audio, ...(language ? { language } : {}) }),
     })
-    if (!upstream.ok) return res.status(502).json({ error: 'Wispr transcription failed.' })
+    if (!upstream.ok) {
+      console.error(upstream.status)
+      if (upstream.status === 401) return res.status(503).json({ error: 'Wispr key rejected' })
+      if (upstream.status === 413) return res.status(413).json({ error: 'Recording is too large for Wispr.' })
+      return res.status(502).json({ error: 'Wispr transcription failed.' })
+    }
     const result: unknown = await upstream.json()
     const text = result && typeof result === 'object' && 'text' in result ? (result as { text?: unknown }).text : undefined
     if (typeof text !== 'string') return res.status(502).json({ error: 'Wispr returned no transcript.' })
