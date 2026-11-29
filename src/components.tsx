@@ -6,10 +6,11 @@ import { wordCount } from './lib/text'
 import { useWisprInput } from './lib/wispr'
 
 /** Every spoken answer is also shown on screen, with Play, Pause and Slow. */
-export function Speakable({ text, lang, autoplay = false, children }: { text: string; lang: Lang; autoplay?: boolean; children?: React.ReactNode }) {
+export function Speakable({ text, lang, autoplay = false, prominent = false, children }: { text: string; lang: Lang; autoplay?: boolean; prominent?: boolean; children?: React.ReactNode }) {
   const { t } = useT()
   const [state, setState] = useState<'idle' | 'playing' | 'paused'>('idle')
-  const canSpeak = speechOutputSupported()
+  const [rate, setRate] = useState(1)
+  const canSpeak = speechOutputSupported() && hasVoice(lang)
   useEffect(() => {
     if (autoplay && text && canSpeak) {
       setState('playing')
@@ -23,7 +24,7 @@ export function Speakable({ text, lang, autoplay = false, children }: { text: st
     speak(text, lang, rate, () => setState('idle'))
   }
   return (
-    <div className="speakable">
+    <div className={'speakable' + (prominent ? ' prominent' : '') + (!hasVoice(lang) ? ' readable-fallback' : '')}>
       <div className="speak-text">{children ?? text}</div>
       {canSpeak ? (
         <div className="row">
@@ -32,13 +33,13 @@ export function Speakable({ text, lang, autoplay = false, children }: { text: st
           ) : state === 'paused' ? (
             <button className="btn small" onClick={() => { resumeSpeech(); setState('playing') }}>▶ {t('play')}</button>
           ) : (
-            <button className="btn small" onClick={() => play(1)}>▶ {t('play')}</button>
+            <button className="btn small" onClick={() => play(rate)}>▶ {prominent ? t('listen') : t('play')}</button>
           )}
-          <button className="btn small ghost" onClick={() => play(0.7)}>🐢 {t('slow')}</button>
-          {!hasVoice(lang) && <span className="muted small">{t('noVoice')}</span>}
+          {!prominent && <button className="btn small ghost" onClick={() => play(0.7)}>🐢 {t('slow')}</button>}
+          {prominent && <label className="speak-speed">{t('speechSpeed')} <select aria-label={t('speechSpeed')} value={rate} onChange={(e) => setRate(Number(e.target.value))}><option value={0.8}>0.8×</option><option value={1}>1×</option><option value={1.2}>1.2×</option></select></label>}
         </div>
       ) : (
-        <p className="muted small">{t('noVoice')}</p>
+        <p className="voice-fallback" role="status">{t('readAloudFallback')}</p>
       )}
     </div>
   )

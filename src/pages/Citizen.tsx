@@ -118,7 +118,7 @@ export function SpeakScreen() {
       {(stage === 'confirm' || stage === 'fix' || stage === 'done') && summary && (
         <div className="card">
           <h2>{stage === 'done' ? '✓ ' : ''}{t('summaryTitle')}</h2>
-          <Speakable text={summarySentence(summary, lang, t)} lang={lang} autoplay={stage === 'confirm'}>
+          <Speakable text={summarySentence(summary, lang, t)} lang={lang} autoplay={stage === 'confirm'} prominent>
             <dl className="summary">
               <dt>{t('fieldType')}</dt><dd>{MATTER_LABEL[summary.matterType][lang]}</dd>
               {(['parties', 'location', 'wants'] as const).map((f) => (
@@ -515,7 +515,7 @@ export function DocumentScreen() {
         <div className="card" key={d.id}>
           <h2>{d.title} {d.sample && <span className="tag">{t('sampleTag')}</span>}</h2>
           {(d.dateConfirmed !== false && (daysLeftNow(d.deadlineIso) ?? 99) <= 7) && <UrgentBanner />}
-          <Speakable text={[...d.lines, d.deadlineIso && d.dateConfirmed !== false ? countdownLine(d.deadlineIso, lang) : ''].join(' ')} lang={lang} autoplay={d === docs[0]}>
+          <Speakable text={[...d.lines, d.deadlineIso && d.dateConfirmed !== false ? countdownLine(d.deadlineIso, lang) : ''].join(' ')} lang={lang} autoplay={d === docs[0]} prominent>
             <ul className="explain">
               {d.lines.map((l, i) => (
                 <li key={i} dangerouslySetInnerHTML={{ __html: highlight(l) }} />
@@ -590,7 +590,7 @@ export function ChecklistScreen() {
   return (
     <section>
       <h1>{t('navChecklist')}</h1>
-      <Speakable text={spoken} lang={lang}>
+      <Speakable text={spoken} lang={lang} prominent>
         <div className="card">
           <h2>{t('checklistTitle')}</h2>
           {list.documents.map((d) => (

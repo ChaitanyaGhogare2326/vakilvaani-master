@@ -466,3 +466,12 @@ h1 { font-size: 1.7rem; letter-spacing: -.2px; }
 }
 @media (max-width: 620px) { .welcome-nav-right { gap: 0; }.welcome-login { padding-inline: 0; } }
 @media (max-width: 620px) { .welcome-nav { padding-inline: 14px; } }
+
+/* Prominent read-aloud controls on confirmed citizen information. */
+.speakable.prominent { border: 1px solid #b8d8cc; border-radius: 16px; padding: 14px; background: #f3faf6; }
+.speakable.prominent > .row { align-items: center; gap: 10px; }
+.speakable.prominent .btn.small:not(.ghost) { min-height: 48px; padding: 10px 18px; font-weight: 750; }
+.speak-speed { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+.speak-speed select { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: white; color: var(--ink); }
+.voice-fallback { margin: 0; padding: 14px; border-radius: 12px; background: #fff; color: var(--ink); font-size: 1.05rem; line-height: 1.65; }
+.speak-speed { white-space: nowrap; }

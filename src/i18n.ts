@@ -75,6 +75,10 @@ const S = {
   pause: { en: 'Pause', hi: 'रोकें', mr: 'थांबवा' },
   slow: { en: 'Slow', hi: 'धीरे', mr: 'हळू' },
   noVoice: { en: 'No voice for this language on this phone. Please read the text.', hi: 'इस फ़ोन पर इस भाषा की आवाज़ नहीं है। कृपया लिखा हुआ पढ़ें।', mr: 'या फोनवर या भाषेचा आवाज नाही. कृपया लिहिलेले वाचा.' },
+  // New Hindi and Marathi fallback wording is pending native-speaker review.
+  readAloudFallback: { en: 'No voice for this language on this phone. Read the text below.', hi: 'इस फ़ोन पर इस भाषा की आवाज़ नहीं है। नीचे दिया पाठ पढ़ें।', mr: 'या फोनवर या भाषेचा आवाज नाही. खालील मजकूर वाचा.' },
+  listen: { en: 'Listen', hi: 'सुनें', mr: 'ऐका' },
+  speechSpeed: { en: 'Speed', hi: 'गति', mr: 'वेग' },
   docTitle: { en: 'Explain my document', hi: 'मेरा दस्तावेज़ समझाइए', mr: 'माझा कागद समजावून सांगा' },
   takePhoto: { en: 'Take photo or upload', hi: 'फोटो लें या अपलोड करें', mr: 'फोटो घ्या किंवा अपलोड करा' },
   useSample: { en: 'Use a sample document', hi: 'नमूना दस्तावेज़ लें', mr: 'नमुना कागद वापरा' },
