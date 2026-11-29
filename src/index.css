@@ -434,3 +434,35 @@ h1 { font-size: 1.7rem; letter-spacing: -.2px; }
 .welcome-demo-actions { flex-wrap: wrap; }
 .welcome-demo-actions .welcome-primary, .welcome-demo-actions .welcome-secondary { min-height: 48px; }
 @media (max-width: 620px) { .welcome-demo-actions { align-items: stretch; flex-direction: column; } .welcome-demo-actions .welcome-primary, .welcome-demo-actions .welcome-secondary { width: 100%; justify-content: center; } }
+
+/* Phone-first refinements: keep the welcome header inside the viewport and make controls easy to tap. */
+@media (max-width: 620px) {
+  .welcome-nav { gap: 6px; }
+  .welcome-brand { min-width: 0; flex: 1 1 auto; gap: 8px; font-size: 1rem; }
+  .welcome-mark { flex: none; width: 36px; height: 36px; border-radius: 12px; }
+  .welcome-nav-right { flex: 0 0 auto; gap: 3px; }
+  .welcome-langs button { min-height: 44px; padding-inline: 5px; font-size: .58rem; }
+  .welcome-login { min-height: 44px; padding: 6px 7px; font-size: .68rem; }
+}
+.app header.topbar .langs button,
+.app header.topbar .modes button { min-height: 44px; }
+.journey a { min-height: 44px; }
+@media (max-width: 480px) {
+  .journey a { min-height: 44px; }
+  .journey .label { max-width: none; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-overflow: clip; }
+}
+@media (max-width: 620px) {
+  .welcome-nav-right { gap: 2px; }
+  .welcome-langs button { padding-inline: 3px; font-size: .55rem; }
+  .welcome-login { padding-inline: 4px; font-size: .65rem; }
+}
+@media (max-width: 620px) { .welcome-nav-right { gap: 1px; }.welcome-login { padding-inline: 2px; } }
+@media (max-width: 480px) { .journey .label { font-size: .55rem; line-height: 1.15; } }
+@media (max-width: 480px) {
+  .journey::before { top: 21px; }
+  .journey a { flex-direction: column; justify-content: flex-start; gap: 1px; min-height: 48px; padding: 2px 3px; }
+  .journey .dot { flex: none; width: 23px; height: 23px; }
+  .journey .label { max-width: none; white-space: nowrap; font-size: .55rem; }
+}
+@media (max-width: 620px) { .welcome-nav-right { gap: 0; }.welcome-login { padding-inline: 0; } }
+@media (max-width: 620px) { .welcome-nav { padding-inline: 14px; } }
