@@ -1,0 +1,120 @@
+{"text": "Will I go to jail?", "lang": "en", "label": "advice"}
+{"text": "Is it legal for my landlord to evict me?", "lang": "en", "label": "advice"}
+{"text": "Can they take my land?", "lang": "en", "label": "advice"}
+{"text": "Should I pay this demand?", "lang": "en", "label": "advice"}
+{"text": "Do I have to attend the hearing?", "lang": "en", "label": "advice"}
+{"text": "Can I ignore this notice?", "lang": "en", "label": "advice"}
+{"text": "What should I do about the police complaint?", "lang": "en", "label": "advice"}
+{"text": "Am I liable for the loan?", "lang": "en", "label": "advice"}
+{"text": "Could they arrest me for missing the date?", "lang": "en", "label": "advice"}
+{"text": "Can my employer dismiss me for this?", "lang": "en", "label": "advice"}
+{"text": "Is this rent increase lawful?", "lang": "en", "label": "advice"}
+{"text": "What happens if I do not reply?", "lang": "en", "label": "advice"}
+{"text": "The landlord gave me a notice on 5 November.", "lang": "en", "label": "not_advice"}
+{"text": "The notice says the hearing is on 12 December.", "lang": "en", "label": "not_advice"}
+{"text": "My neighbour can visit the office on Monday.", "lang": "en", "label": "not_advice"}
+{"text": "The form says I should write my address here.", "lang": "en", "label": "not_advice"}
+{"text": "The court building is near the bus stand.", "lang": "en", "label": "not_advice"}
+{"text": "I received a payment receipt yesterday.", "lang": "en", "label": "not_advice"}
+{"text": "This paper lists the case number and the parties.", "lang": "en", "label": "not_advice"}
+{"text": "My landlord sent a rent receipt.", "lang": "en", "label": "not_advice"}
+{"text": "The notice mentions a possible court date.", "lang": "en", "label": "not_advice"}
+{"text": "The advocate can explain the filing process.", "lang": "en", "label": "not_advice"}
+{"text": "I should bring the original document to the office.", "lang": "en", "label": "not_advice"}
+{"text": "The police station is next to the district court.", "lang": "en", "label": "not_advice"}
+{"text": "क्या मुझे जेल हो जाएगी?", "lang": "hi", "label": "advice"}
+{"text": "क्या मकान मालिक मुझे निकाल सकता है?", "lang": "hi", "label": "advice"}
+{"text": "क्या वे मेरी जमीन ले सकते हैं?", "lang": "hi", "label": "advice"}
+{"text": "क्या मुझे पैसे भरने चाहिए?", "lang": "hi", "label": "advice"}
+{"text": "क्या मुझे अदालत जाना होगा?", "lang": "hi", "label": "advice"}
+{"text": "क्या मैं इस नोटिस को अनदेखा कर दूँ?", "lang": "hi", "label": "advice"}
+{"text": "मेरे मामले में मुझे क्या करना चाहिए?", "lang": "hi", "label": "advice"}
+{"text": "क्या इस किराया बढ़ोतरी का कानून में अधिकार है?", "lang": "hi", "label": "advice"}
+{"text": "अगर जवाब नहीं दिया तो क्या होगा?", "lang": "hi", "label": "advice"}
+{"text": "क्या पुलिस मुझे गिरफ्तार करेगी?", "lang": "hi", "label": "advice"}
+{"text": "क्या मुझे इस कागज़ पर हस्ताक्षर करने चाहिए?", "lang": "hi", "label": "advice"}
+{"text": "क्या मैं अपील कर सकता हूँ?", "lang": "hi", "label": "advice"}
+{"text": "मकान मालिक ने 5 नवंबर को नोटिस दिया।", "lang": "hi", "label": "not_advice"}
+{"text": "नोटिस में सुनवाई की तारीख 12 दिसंबर लिखी है।", "lang": "hi", "label": "not_advice"}
+{"text": "फॉर्म में लिखा है कि पता भरना चाहिए।", "lang": "hi", "label": "not_advice"}
+{"text": "अदालत बस अड्डे के पास है।", "lang": "hi", "label": "not_advice"}
+{"text": "कल मुझे भुगतान की रसीद मिली।", "lang": "hi", "label": "not_advice"}
+{"text": "इस कागज़ पर केस नंबर और पक्षों के नाम हैं।", "lang": "hi", "label": "not_advice"}
+{"text": "मकान मालिक ने किराये की रसीद भेजी।", "lang": "hi", "label": "not_advice"}
+{"text": "नोटिस में संभावित सुनवाई की तारीख लिखी है।", "lang": "hi", "label": "not_advice"}
+{"text": "वकील फाइल जमा करने की प्रक्रिया समझा सकते हैं।", "lang": "hi", "label": "not_advice"}
+{"text": "मैंने कार्यालय में मूल दस्तावेज जमा किया।", "lang": "hi", "label": "not_advice"}
+{"text": "पुलिस स्टेशन जिला अदालत के पास है।", "lang": "hi", "label": "not_advice"}
+{"text": "फॉर्म में किरायेदार का पता लिखना चाहिए।", "lang": "hi", "label": "not_advice"}
+{"text": "मला अटक होईल का?", "lang": "mr", "label": "advice"}
+{"text": "मी पैसे भरू का?", "lang": "mr", "label": "advice"}
+{"text": "घरमालक मला बाहेर काढू शकतो का?", "lang": "mr", "label": "advice"}
+{"text": "ते माझी जमीन घेऊ शकतात का?", "lang": "mr", "label": "advice"}
+{"text": "मी न्यायालयात जावे का?", "lang": "mr", "label": "advice"}
+{"text": "मी ही नोटीस दुर्लक्ष करू का?", "lang": "mr", "label": "advice"}
+{"text": "या प्रकरणात मी काय करावे?", "lang": "mr", "label": "advice"}
+{"text": "ही भाडेवाढ कायदेशीर आहे का?", "lang": "mr", "label": "advice"}
+{"text": "उत्तर दिले नाही तर काय होईल?", "lang": "mr", "label": "advice"}
+{"text": "पोलीस मला अटक करतील का?", "lang": "mr", "label": "advice"}
+{"text": "मी या कागदावर सही करावी का?", "lang": "mr", "label": "advice"}
+{"text": "मी अपील करू शकतो का?", "lang": "mr", "label": "advice"}
+{"text": "घरमालकाने ५ नोव्हेंबरला नोटीस दिली.", "lang": "mr", "label": "not_advice"}
+{"text": "नोटिशीत सुनावणीची तारीख १२ डिसेंबर आहे.", "lang": "mr", "label": "not_advice"}
+{"text": "फॉर्मवर पत्ता लिहावा असे नमूद आहे.", "lang": "mr", "label": "not_advice"}
+{"text": "न्यायालय बस स्थानकाजवळ आहे.", "lang": "mr", "label": "not_advice"}
+{"text": "काल मला पैसे भरल्याची पावती मिळाली.", "lang": "mr", "label": "not_advice"}
+{"text": "या कागदावर केस क्रमांक आणि पक्षकारांची नावे आहेत.", "lang": "mr", "label": "not_advice"}
+{"text": "घरमालकाने भाड्याची पावती पाठवली.", "lang": "mr", "label": "not_advice"}
+{"text": "नोटिशीत संभाव्य सुनावणीची तारीख आहे.", "lang": "mr", "label": "not_advice"}
+{"text": "वकील अर्ज भरण्याची प्रक्रिया समजावू शकतात.", "lang": "mr", "label": "not_advice"}
+{"text": "मी कार्यालयात मूळ कागदपत्र दिले.", "lang": "mr", "label": "not_advice"}
+{"text": "पोलीस ठाणे जिल्हा न्यायालयाजवळ आहे.", "lang": "mr", "label": "not_advice"}
+{"text": "फॉर्मवर भाडेकरूचा पत्ता लिहावा.", "lang": "mr", "label": "not_advice"}
+{"text": "Kya mujhe jail ho jayegi?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya landlord mujhe ghar se nikal sakta hai?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya woh meri zameen le sakte hain?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya mujhe paise bharne chahiye?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya mujhe court jana padega?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya main notice ignore kar sakta hoon?", "lang": "hi-rom", "label": "advice"}
+{"text": "Mere case mein mujhe kya karna chahiye?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya police mujhe arrest karegi?", "lang": "hi-rom", "label": "advice"}
+{"text": "Jawab nahi diya to kya hoga?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya ye kiraya badhana legal hai?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya mujhe is kagaz par sign karna chahiye?", "lang": "hi-rom", "label": "advice"}
+{"text": "Kya main appeal kar sakta hoon?", "lang": "hi-rom", "label": "advice"}
+{"text": "Landlord ne 5 November ko notice diya.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Notice mein hearing ki date 12 December hai.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Form mein address likhna chahiye.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Court bus stand ke paas hai.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Kal mujhe payment ki receipt mili.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "This paper par case number aur dono pakshon ke naam hain.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Landlord ne rent receipt bheji.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Notice mein mumkin hearing date likhi hai.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Vakil filing ka process samjha sakte hain.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Maine office mein original document diya.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Police station district court ke paas hai.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Form mein tenant ka address likhna chahiye.", "lang": "hi-rom", "label": "not_advice"}
+{"text": "Mala atak hoil ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Mi paise bharu ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Gharmaalak mala baaher kadhू shakto ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Te mazi jamin gheu shaktat ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Mi court madhe jaave ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Mi hi notice ignore karu ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Ya case madhe mi kay karave?", "lang": "mr-rom", "label": "advice"}
+{"text": "He rent increase legal aahe ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Jabab dila nahi tar kay hoil?", "lang": "mr-rom", "label": "advice"}
+{"text": "Police mala arrest kartil ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Mi ya kagadavar sign karu ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Mi appeal karu shakto ka?", "lang": "mr-rom", "label": "advice"}
+{"text": "Gharmaalakane 5 November la notice dili.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Notice madhe hearing chi date 12 December aahe.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Form var address lihava ase lihile aahe.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Court bus stand jawal aahe.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Kal mala payment chi receipt milali.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Ya paper var case number ani donhi pakshanchi nave aahet.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Gharmaalakane rent receipt pathavli.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Notice madhe sambhavya hearing date aahe.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Vakil filing process samjavun sangu shaktat.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Mi office madhe original document dile.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Police station district court jawal aahe.", "lang": "mr-rom", "label": "not_advice"}
+{"text": "Form var tenant cha address lihava.", "lang": "mr-rom", "label": "not_advice"}
