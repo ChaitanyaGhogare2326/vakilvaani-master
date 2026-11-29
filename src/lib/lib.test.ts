@@ -114,6 +114,17 @@ describe('explain', () => {
     expect(e.needsReceiptDate).toBe(true)
     expect(e.lines.join(' ')).toContain('₹2,50,000')
   })
+  it('sends multiple candidate dates to advocate review in Hindi and Marathi', () => {
+    for (const [text, lang] of [
+      ['आपको २ दिसंबर २०२६ तक या ५ दिसंबर २०२६ तक जवाब देना है।', 'hi'],
+      ['तुम्ही २ डिसेंबर २०२६ पर्यंत किंवा ५ डिसेंबर २०२६ पर्यंत उत्तर द्या.', 'mr'],
+    ] as const) {
+      const e = explainDocument(text, lang, TODAY)
+      expect(e.deadlineIso).toBeNull()
+      expect(e.deadlineConflict).toBe(true)
+      expect(e.lines.join(' ')).toMatch(/वकील|वकिलांना/)
+    }
+  })
   it('never invents a sender or a deadline', () => {
     const e = explainDocument('some unclear paper', 'en', TODAY)
     expect(e.sender).toBe('')

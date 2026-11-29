@@ -170,6 +170,16 @@ function sentenceAround(t: string, at: number): string {
 }
 
 /** A date the citizen is told to act by: "you are required to reply by 2 December 2026", "५ डिसेंबर पर्यंत भरावे". */
+function hasMultipleDeadlineCandidates(text: string, today: Date): boolean {
+  const t = normalize(text)
+  const candidates = findDateOccurrences(text, today, 'future').filter((d) => {
+    const before = t.slice(Math.max(0, d.start - 45), d.start)
+    const after = t.slice(d.end, d.end + 25)
+    return /(?:by|before|तक|पर्यंत|पूर्वी)\s*$/i.test(before) || /^\s*(?:तक|पर्यंत|पूर्वी)/i.test(after)
+  })
+  return candidates.length > 1 && DUTY.test(t) && !THIRD_PARTY.test(t) && !negated(t)
+}
+
 function statedDeadlines(text: string, today: Date): string[] {
   const t = normalize(text)
   const candidates = new Set<string>()
@@ -200,7 +210,7 @@ export function explainDocument(text: string, lang: Lang, today: Date = new Date
   const docDateIso = documentDate(text, today)
 
   const statedCandidates = statedDeadlines(text, today)
-  const deadlineConflict = statedCandidates.length > 1
+  const deadlineConflict = statedCandidates.length > 1 || hasMultipleDeadlineCandidates(text, today)
   let deadlineIso: string | null = deadlineConflict ? null : statedCandidates[0] ?? null
   let deadlineBasis: DeadlineBasis = deadlineIso ? 'stated' : null
   let deadlineDays: number | null = null

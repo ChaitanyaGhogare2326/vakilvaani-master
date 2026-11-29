@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "eval:advice": "node --experimental-strip-types scripts/eval_advice.mjs"
+    "eval:advice": "node --experimental-strip-types scripts/eval_advice.mjs",
+    "eval:explain": "node --experimental-strip-types scripts/eval_explain.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
