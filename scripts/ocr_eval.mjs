@@ -1,5 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { mkdir } from 'node:fs/promises'
 import { createWorker } from 'tesseract.js'
 const root = resolve(new URL('../eval/ocr/', import.meta.url).pathname)
 function distance(a, b) {
@@ -16,7 +18,9 @@ function distance(a, b) {
 const files = await readdir(root)
 const images = files.filter((file) => file.endsWith('.png'))
 if (!images.length) throw new Error('No images found. Add image/.txt pairs in eval/ocr/')
-const worker = await createWorker(['mar', 'hin', 'eng'])
+const cachePath = resolve(tmpdir(), 'vakilvaani-tesseract-cache')
+await mkdir(cachePath, { recursive: true })
+const worker = await createWorker(['mar', 'hin', 'eng'], undefined, { cachePath })
 const groups = new Map()
 try {
   for (const image of images) {
