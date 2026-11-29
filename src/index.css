@@ -429,3 +429,8 @@ h1 { font-size: 1.7rem; letter-spacing: -.2px; }
 .cloud-sync--syncing { color: #64736d; }
 .cloud-sync--review-cache, .cloud-sync--review-session { padding: 9px 11px; border: 1px solid #ead7a0; border-radius: 10px; color: #735719; background: #fff9e9; line-height: 1.5; overflow-wrap: anywhere; }
 .cloud-sync--review-cache + .btn, .cloud-sync--review-session + .btn { max-width: 100%; white-space: normal; text-align: left; line-height: 1.4; }
+
+/* Demo entry keeps both roles visible without asking for credentials. */
+.welcome-demo-actions { flex-wrap: wrap; }
+.welcome-demo-actions .welcome-primary, .welcome-demo-actions .welcome-secondary { min-height: 48px; }
+@media (max-width: 620px) { .welcome-demo-actions { align-items: stretch; flex-direction: column; } .welcome-demo-actions .welcome-primary, .welcome-demo-actions .welcome-secondary { width: 100%; justify-content: center; } }
