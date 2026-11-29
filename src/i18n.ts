@@ -135,6 +135,10 @@ const S = {
   legalGlossary: { en: 'Legal words in this document', hi: 'इस दस्तावेज़ के कानूनी शब्द', mr: 'या कागदातील कायदेशीर शब्द' },
   glossaryCaution: { en: 'Plain-language meanings are general. The original term is preserved; ask your advocate if it affects your case.', hi: 'सरल अर्थ सामान्य जानकारी हैं। मूल शब्द साथ रखा है; आपके मामले पर असर हो तो वकील से पूछें।', mr: 'सोपे अर्थ सामान्य माहिती आहेत. मूळ शब्द ठेवला आहे; तुमच्या प्रकरणावर परिणाम असल्यास वकिलांना विचारा.' },
   fieldDateMentions: { en: 'Date mentions', hi: 'दस्तावेज़ में तारीखें', mr: 'कागदातील तारखा' },
+  // New Hindi and Marathi copy is pending native-speaker review.
+  unresolvedDateTitle: { en: 'Dates found; deadline not confirmed', hi: 'तारीखें मिलीं; आख़िरी तारीख़ की पुष्टि नहीं', mr: 'तारखा सापडल्या; अंतिम तारीख निश्चित नाही' },
+  unresolvedDateHelp: { en: 'These are date mentions from the document, not a confirmed deadline. Check each source line with your advocate.', hi: 'ये दस्तावेज़ में मिली तारीखें हैं, पक्की आख़िरी तारीख़ नहीं। हर स्रोत पंक्ति अपने वकील के साथ जाँचें।', mr: 'या कागदपत्रात सापडलेल्या तारखा आहेत; निश्चित अंतिम तारीख नाही. प्रत्येक मूळ ओळ वकिलांसोबत तपासा.' },
+  confirmWithAdvocate: { en: 'Confirm with your advocate', hi: 'अपने वकील से पुष्टि करें', mr: 'वकिलांकडून खात्री करून घ्या' },
   sourceLine: { en: 'Source line {n}', hi: 'स्रोत पंक्ति {n}', mr: 'मूळ ओळ {n}' },
   ocrLowConfidence: { en: 'The photo is hard to read. Please take a clearer, brighter photo or type the text. We have not used this scan.', hi: 'फोटो साफ़ नहीं पढ़ा जा सका। कृपया साफ़ और रोशनी वाली फोटो लें या लिखा हुआ टाइप करें। इस स्कैन का उपयोग नहीं किया गया।', mr: 'फोटो स्पष्ट वाचता आला नाही. कृपया अधिक स्वच्छ, उजेडातील फोटो घ्या किंवा मजकूर टाइप करा. हा स्कॅन वापरलेला नाही.' },
   fileTooLarge: { en: 'This file is over 20 MB. Choose a smaller file or photograph the relevant pages.', hi: 'यह फ़ाइल 20 MB से बड़ी है। छोटी फ़ाइल चुनें या ज़रूरी पन्नों की तस्वीर लें।', mr: 'ही फाइल २० MB पेक्षा मोठी आहे. छोटी फाइल निवडा किंवा आवश्यक पानांचे फोटो घ्या.' },

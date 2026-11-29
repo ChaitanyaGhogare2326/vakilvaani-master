@@ -74,6 +74,11 @@ function makeMatches(lines: string[], getValues: (line: string) => string[]): So
   return out
 }
 
+/** Date mentions stay evidence only when the rule engine did not resolve one safe deadline. */
+export function unresolvedDateMentions(analysis: DocumentAnalysis | undefined, deadlineIso: string | null): SourceMatch[] {
+  return deadlineIso || !analysis?.dates?.length ? [] : analysis.dates
+}
+
 /** Offline candidate extraction; exact source lines are retained so users can check every match. */
 export function analyzeDocument(text: string, explanation: string[] = [], today = new Date()): DocumentAnalysis {
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)

@@ -1,3 +1,4 @@
+import { unresolvedDateMentions, analyzeDocument } from './documentAnalysis'
 import { describe, it, expect } from 'vitest'
 import { findDates, findAmounts, normalize, yesNoSkip, wordCount } from './text'
 import { summarize, missingItems, applyAnswer, matterType } from './extract'
@@ -406,5 +407,22 @@ describe('review 7: whose action, and done or only listed', () => {
     expect(outcomeOf('Reply filed by the respondent today. Matter posted for arguments.')).not.toBe('reply_filed')
     expect(outcomeOf('Matter posted for cross-examination of PW-1.')).not.toBe('evidence')
     expect(outcomeOf('Cross-examination of PW-1 completed today.')).toBe('evidence')
+  })
+})
+
+
+describe('unresolved date evidence', () => {
+  it('shows source date mentions without upgrading them to a computed deadline', () => {
+    const text = 'Date: 20 November 2026\nHearing on 10 December 2026.\nReply within 15 days of service.'
+    const analysis = analyzeDocument(text, [], TODAY)
+    expect(unresolvedDateMentions(analysis, null)).toEqual(expect.arrayContaining([
+      expect.objectContaining({ value: '20 november 2026', lineNumber: 1, sourceLine: 'Date: 20 November 2026' }),
+      expect.objectContaining({ value: '10 december 2026', lineNumber: 2, sourceLine: 'Hearing on 10 December 2026.' }),
+    ]))
+    expect(explainDocument(text, 'en', TODAY).deadlineIso).toBeNull()
+  })
+  it('does not show unresolved-date evidence after a deadline has been resolved', () => {
+    const analysis = analyzeDocument('You must reply by 10 December 2026.', [], TODAY)
+    expect(unresolvedDateMentions(analysis, '2026-12-10')).toEqual([])
   })
 })

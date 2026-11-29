@@ -4,7 +4,7 @@ import { MATTER_LABEL, useT, type Key } from '../i18n'
 import { Disclaimer, MicPanel, Speakable, UrgentBanner } from '../components'
 import { applyAnswer, missingItems, refreshUrgency, summarize, type FollowUp, type Summary } from '../lib/extract'
 import { countdownLine, explainDocument, prettyDate } from '../lib/explain'
-import { analyzeDocument, DOCUMENT_CLASS_LABEL, type SourceMatch } from '../lib/documentAnalysis'
+import { analyzeDocument, DOCUMENT_CLASS_LABEL, unresolvedDateMentions, type SourceMatch } from '../lib/documentAnalysis'
 import { buildBrief, withDocUrgency, type BriefDoc } from '../lib/brief'
 import { checklistFor, LEGAL_AID } from '../lib/checklist'
 import { aiFillSummary } from '../lib/ai'
@@ -523,6 +523,12 @@ export function DocumentScreen() {
               {d.deadlineIso && d.dateConfirmed !== false && <li className={(daysLeftNow(d.deadlineIso) ?? 99) <= 7 ? 'red' : ''}>{countdownLine(d.deadlineIso, lang)}</li>}
             </ul>
           </Speakable>
+          {unresolvedDateMentions(d.analysis, d.deadlineIso).length > 0 && <div className="card unresolved-dates" role="status">
+            <h3>{t('unresolvedDateTitle')}</h3>
+            <p>{t('unresolvedDateHelp')}</p>
+            <ul>{unresolvedDateMentions(d.analysis, d.deadlineIso).map((item, i) => <li key={`${item.lineNumber}-${i}`}><mark>{item.value}</mark><br /><span className="muted small">{t('sourceLine').replace('{n}', String(item.lineNumber))}: “{item.sourceLine}”</span></li>)}</ul>
+            <Link className="btn primary" to="/citizen/send">{t('confirmWithAdvocate')} →</Link>
+          </div>}
           {!!d.dateEvidenceImages?.length && <details className="date-source"><summary>{t('dateCheckTitle')}</summary>{d.dateEvidenceImages.map((item, i) => <div key={`${item.text}-${i}`}>{item.image && <img className="date-evidence-image" src={item.image} alt={item.text} />}<p className="small">{item.text}</p></div>)}</details>}
           {d.analysis && <details className="date-source">
             <summary>{t('reviewCandidates')}</summary>
