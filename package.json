@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "eval:advice": "node --experimental-strip-types scripts/eval_advice.mjs",
-    "eval:explain": "node --experimental-strip-types scripts/eval_explain.mjs"
+    "eval:explain": "node --experimental-strip-types scripts/eval_explain.mjs",
+    "eval:ocr": "node scripts/ocr_eval.mjs",
+    "eval:ocr:generate": "node scripts/generate_ocr_synthetic.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

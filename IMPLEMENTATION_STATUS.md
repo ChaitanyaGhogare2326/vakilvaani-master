@@ -106,3 +106,4 @@ Synthetic, author-written, not advocate-validated development data.
 Advice intent (24 examples per group): precision/recall 100% for en, hi, mr, hi-rom, and mr-rom.
 Notice set (30 cases): kind, sender, amount, and deadline outcome accuracy 100% each.
 Confident-wrong deadlines: 0; ask-advocate/no-computed-date rate: 70%.
+OCR synthetic set (12 rendered images): English CER 0.00% across four degradation groups; Hindi CER 0.00% clean, blur, and rotation, 1.28% low-light; Marathi CER 0.00% clean and blur, 1.28% rotation, 2.56% low-light. Synthetic, not advocate-validated; real notice photos are pending.
