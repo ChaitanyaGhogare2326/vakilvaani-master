@@ -12,6 +12,13 @@ Built for the Scaler x Wispr "India Runs on Voice" hackathon, Round 2. Prototype
 npm install
 npm run dev        # http://localhost:5173
 npm test           # unit tests for the language logic
+docker compose up --build
+### Run with Docker (one command)
+docker compose up --build   # then open http://localhost:8080
+git add Dockerfile .dockerignore docker-compose.yml README.md
+git commit -m "chore: add one-command Docker setup"
+git push
+
 ```
 
 Use Chrome (desktop or Android) for voice input. Everything works without any API key: speech uses the browser's
